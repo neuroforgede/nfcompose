@@ -12,6 +12,9 @@ on:
       - 'main'
       - 'release/*'
 
+permissions:
+  contents: read
+
 jobs:
   license-policy:
     # setup-python publishes Python 3.9 builds for Ubuntu 24.04.
@@ -20,8 +23,10 @@ jobs:
       matrix:
         python-version: ['3.9', '3.11']
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
       - name: Test license policy and distributed checker copies
@@ -33,7 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build consumer_gateway
         run: |
@@ -46,7 +53,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build skipper_proxy
         run: |
@@ -60,15 +69,13 @@ jobs:
     steps:
 
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-
-      - name: Print environment variables
-        run: |
-          printenv
 
       # build this here (without pushing, so the integration tests work)      
       - name: Build skipper_proxy

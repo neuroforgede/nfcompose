@@ -29,7 +29,7 @@ if TESTING:
 @click.group()
 def cli() -> None:
     """
-    NF Compose CLI - version: 2.3.8
+    NF Compose CLI - version: 2.3.9
     """
     pass
 

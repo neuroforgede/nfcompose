@@ -9,7 +9,7 @@
   "author": "",
   "license": "UNLICENSED",
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "form-data": "^4.0.6",
     "jest": "^29.7.0"
   }

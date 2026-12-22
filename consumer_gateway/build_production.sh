@@ -14,8 +14,6 @@ check_result () {
     fi
 }
 
-export 
-
 docker build $ARGS -f Dockerfile \
     -t ghcr.io/neuroforgede/nfcompose-consumer-gateway:${BUILD_NF_COMPOSE_DOCKER_TAG} \
     .

@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "780c2e7da541d0b42dbe5e0bf7c69590a01d175e9b42b50a08ca1eaf6af2399f"
+            "sha256": "45e956a005b96385485d87566095c66ad63f7dcaf1466c6ccd113bc064ef2274"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -389,12 +389,12 @@
         },
         "django": {
             "hashes": [
-                "sha256:461c5dd06d2ea16bd5ca37d3f46e4def1d6b0fe7588c6f4e2119517bb0af8b2d",
-                "sha256:92ed81d500be6408ecd704d7bd1366c534f30427bffcc63c5fefb129561aec7c"
+                "sha256:37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57",
+                "sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==5.2.18"
+            "version": "==5.2.20"
         },
         "django-celery-results": {
             "hashes": [
@@ -550,11 +550,11 @@
         },
         "dnspython": {
             "hashes": [
-                "sha256:01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af",
-                "sha256:181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f"
+                "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9",
+                "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8"
             ],
-            "markers": "python_version >= '3.10'",
-            "version": "==2.8.0"
+            "markers": "python_version >= '3.11'",
+            "version": "==2.9.2"
         },
         "flower": {
             "hashes": [
@@ -991,12 +991,12 @@
         },
         "opentelemetry-api": {
             "hashes": [
-                "sha256:aa38ed19bcc084ba42782a73255b3582283eced7ad6dddbd6695189e69adfb75",
-                "sha256:b31553efa588ae44bc306f863c785c5333a9ecc091248c6ee68b4b6c87fdedfb"
+                "sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+                "sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==1.45.1"
+            "version": "==1.45.2"
         },
         "opentelemetry-exporter-jaeger": {
             "hashes": [
@@ -1025,81 +1025,81 @@
         },
         "opentelemetry-instrumentation": {
             "hashes": [
-                "sha256:4c4aa14dc9a24a02325a9d4c42c4d0208dbb1374c2b1b8fe6c9392d59f3e1008",
-                "sha256:e79a510f7d87c72d95e964ddb42193a0d9a75668c027d980eab032ea1322a5ce"
+                "sha256:02b094150e53b76f5906d75e628dbb3833bbc6e62fa109b5c7ba0c081865e923",
+                "sha256:fa9ccfdab147a14af8107d19ef0a7b5015675273c5adced7a1fc38f28b42ec4c"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-botocore": {
             "hashes": [
-                "sha256:6352ceb4f204b13cd5b448f4df10de4a1a82f345fd0a81f8816a60e9ce3fdfc2",
-                "sha256:c601923e40aa008f4c0466b714c112fe47da07adb72ae6c69e2ac95992bcd66e"
+                "sha256:744959d5f6bae940d3d41e5f2663fad733b50dedf742bc55da9bbbcfb9773903",
+                "sha256:a32d73c8c4bccbbeed56fe292077c8e4b474dca15955c1579905578609de0051"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-celery": {
             "hashes": [
-                "sha256:145b5eece41331141edc8f454984238b05b107d7ead928b49e7a1916d5e48e99",
-                "sha256:3b6c5539c8d4a060edbc0eb1f334ef909d0f9a5ecb7af545bdd73644e6e2e814"
+                "sha256:843645ecd28e85d16851eb6c24c082ee00c3102ba091752f095fc7628fcfb7bd",
+                "sha256:ebd105e957a92c1e002ced628f8948a19334296183f6d558eeab9fa406b84406"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-dbapi": {
             "hashes": [
-                "sha256:715be3080f644de2314d84388a73571acdbeca85bfbc7dc682f214c88cc18022",
-                "sha256:a38043a8a907a321ae6b838f778ad19c8e78c0bfc2f336d6d30c5fdce112e88d"
+                "sha256:7661bb9fde82e97788d5f9c7bd90b2fd26500b1264dbe74daf6359f33a2d9898",
+                "sha256:911854dbe0d3cd26539a2287aab8f35c208197409c83a445981331b7d5388314"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-django": {
             "hashes": [
-                "sha256:23d1052940a025ae1dac70849b998cf9ba66731fa2b7e58254ab7dac5539a989",
-                "sha256:85b56193b6ce7b8db9c280c3ade4a4991601abc9ada4734c8911971423fd521f"
+                "sha256:a21f629959a90a62ca209cc5f40224128d7cbe7df9682f7febcb414de39d5978",
+                "sha256:af0cdcf33716184a02a44a8315d3bf74a860892710bee22e294f8298c316b17c"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-psycopg": {
             "hashes": [
-                "sha256:5ac2ef4a413c8349e9d9fb959c937edfaa681c58b494fe643a278d26d9a4ae9e",
-                "sha256:67c1ef5f8a3bc76eb5b64f6c4d2d9ab0901c8ca164587eb4582a126cffb7004a"
+                "sha256:23bb8b81bb0faacabf7f2c41ed05f0e7ee45f992546097d2403f33f8a5e09df8",
+                "sha256:d149293a6a1174d6edcf9c7d35ff1b30614fe60c55a9148610ac5c18ea07d28b"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-redis": {
             "hashes": [
-                "sha256:4e36651d553e63c8e8f4068d8a2362ae35ac5c9bbef53c27a0fcb96d9092dbb1",
-                "sha256:d6cc6aa473e23692ae1be9011e2cb3ae5894376158533a71f9710e1fb0906dc7"
+                "sha256:15650fda1f51693b607eae8448ebfd79ad4679efb2f6a1e8c5aca5f6effd0ed1",
+                "sha256:49c729ec4036020a8f9a0bfb84760d42215d3fbfbc4aa1ec89c6199f67c045b0"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-requests": {
             "hashes": [
-                "sha256:28578f72e68e3a5be3226c618ac9570ed360ef1dd22d5d6e0721c6905a4ccc67",
-                "sha256:7ba17d984a2bd876b88bf0aafcca27b5e3ff4c1821e0fe07641e380a3cf3a3a2"
+                "sha256:b0ba903a0bd7ebb234c8b32d3d957efc4061ba8571916558dc3f3dcdabb5e5e1",
+                "sha256:bcfbdc3ff3ec8524044908788f0e7f3c25e219053b496fd9926d75f8d7c7bc96"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-instrumentation-wsgi": {
             "hashes": [
-                "sha256:8c86390c32fe8d0924b3541f292122d3a2ba6c3accc2bcbcc73ae985ee8e799e",
-                "sha256:ce803d8e828e75d7225c25a618b692cbd4687a11be64356308ed1feab0f70bab"
+                "sha256:4b994e2463dec01b7c66e16d9ccbb5e7318b9f75514988a45c144d81ce3525e4",
+                "sha256:631ab2d67968c0ed7d91153120ec0e5092c5a3e2b6093c80e7dea0219508453c"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-propagator-aws-xray": {
             "hashes": [
@@ -1111,28 +1111,28 @@
         },
         "opentelemetry-sdk": {
             "hashes": [
-                "sha256:63d24a6ca645019a631e6a51999c73e93adcac1196ca640b8ae78a7cc4762bf3",
-                "sha256:c604c11dc429810812348989115fa44bd558772a3d7442afc43d024f2c250ca4"
+                "sha256:7eec4de13dd21ff3a1670dcb0e02079e692736f94d733dfdce5af461d884248d",
+                "sha256:ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==1.45.1"
+            "version": "==1.45.2"
         },
         "opentelemetry-semantic-conventions": {
             "hashes": [
-                "sha256:497ca63bf383723411e8eaf60c8779e9877633c936bb641080adab59d0eb6ec8",
-                "sha256:d4cddeb4315490b35213f55e2bdc9ac54bb1e4d318927475bed62b35545e581b"
+                "sha256:4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8",
+                "sha256:7da5f1a5dc4383eb66711d4d3d3e71824d9403ac1559fea021cc103c1a4c4976"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "opentelemetry-util-http": {
             "hashes": [
-                "sha256:047dea1a628031f857a5a32261dc0e955bc162d39993ed1cffb8f2cff5ba8a62",
-                "sha256:8f443d7abcaf29c4a07b373bbd31b5b39132c0ed3c27d015a59dc0323d5b1c58"
+                "sha256:7ba066ea609202e474679ddf1d0f753a1e6619bd206b36afaecba4bbb86e25d0",
+                "sha256:c4bb5d6744e60353bcaa3e325bc529a1515346b51cb4d9c8e5b730579337e06d"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==0.66b1"
+            "version": "==0.66b2"
         },
         "packaging": {
             "hashes": [
@@ -1778,20 +1778,53 @@
         },
         "tornado": {
             "hashes": [
-                "sha256:302eb1e0e3e159314eb591920529fdea80acca92df5510a2cec5bbd4f099ec72",
-                "sha256:37ae8f150cecfdbf747fc4e12f5e9a97ecd8cf1d4cdb3f119e2de84b11196918",
-                "sha256:4bd192b959f9128fb99b8898148070ba4574c9589b78bce42d1851131fe85828",
-                "sha256:66aaa3f57d30c6e6becee83ff28055d5930ac724214bde99393eefda83d5e015",
-                "sha256:69acca6501eed74582b76dbbceee2a91613f54728e3e418346000d7103101676",
-                "sha256:83e6cf438b106c6b3852d70960967bb1b70c87438050dca0981e4b9aa751a4c1",
-                "sha256:9261783640e23258694a9ff0795df430a5a7b0a651d3dd53dd0969ad6be16da7",
-                "sha256:a6b1ccd08c04b4a06fb5aeb381be99de5ad1e5375c1785e31d78c880feb57687",
-                "sha256:bdf942448169e5336451d0494d7e3d81cfa726d5aa312affdc4682dd62a62f6d",
-                "sha256:ce045d3c298fddd30e89a2777f97039d1b641eb9518ac7b26a4721903539c694"
+                "sha256:01dc73e3697eb94d78c42e03931ab621da97d12fdfb6339e64ff5a934b220fcf",
+                "sha256:0223e827cedf4e35ebb035e57a0d9974563cd043e3a53f8bb72a859b6f53777e",
+                "sha256:065bc741478b168df9baf754956a3010c04d1330bb45a84833d807c29e11b257",
+                "sha256:08b808e8d3312c268f9fe1ffebfcfaaf342e7fe4ac40d219a7e1b58bac547d6f",
+                "sha256:0f0f596a0dab6826aa21d103c7bc242e3fb7cfc99c5c3d44a35ba8c83abbdca4",
+                "sha256:15443805d6b7aa11610cc6c5be7e71b4a93369aeb2ca5a13c2def53a3af5ba45",
+                "sha256:1b6ff57cc69b339f8feb9e7b567b0e0eacb16bfaf234159496623ef7a67ba640",
+                "sha256:25b2619274bca77d0eb7b4d96dcf2d1142bb9bf172ad6a7491a1e1f82e6e48fa",
+                "sha256:28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a",
+                "sha256:29bce3190c2973fcd2171c95eeab8bf06d2f7a7eb107455ce3e4662c704aecdb",
+                "sha256:2fbfd2510b6163b189773155a8246c025cb260ccc7cd12ad18c36c54f5617bb9",
+                "sha256:3298fce72c35f836eab4c4db8b960104ff1ea718033a6b5e236f04efe3a1b6e1",
+                "sha256:3c35091add5863feb9cf651851bb1b23592f1f9551b5dfed72837c83ea4e5b85",
+                "sha256:4bc6c60faf86162df25ba2ff5611d27b6ef8226de9d61c07a0fab53c169630a5",
+                "sha256:510c7261ed986ecd6f74edc1a13412759e7abc2e8be3a6c85e15f6c53e1f3c84",
+                "sha256:533185c89be3ffb01656c9425da4ff42587a3af784b37d39fe762e8fce3b2dbe",
+                "sha256:54c80f9bed0bf1533ecf5a90dc59651645622d62b0bcffa2692d108a1f794917",
+                "sha256:58d2f47e7b54fded3407dbbbe4e59d29ca627f85bf6c0f21f0b151c6c7fc9c53",
+                "sha256:5cb82ca38596e1350fceaf994f287847f82f7b8436380d36ba0937a03107d0ee",
+                "sha256:60aad449dbcebaa8d69bff50c6ba39858fab8d256e779a99bb30ebf6724b9b48",
+                "sha256:6596f3e939962f13099ce8d1a96b83226e908ca369b193370a6efa84585a1601",
+                "sha256:71c16b382b22d3234913a3f74a1ea84bede197d11eb03871df17bb123088dfa5",
+                "sha256:77dd6e0c659fdc45824e0746988ac5c060c2a9fee9b8cbbcdb999b3f29d3cd10",
+                "sha256:872249311539281c1e8a5d8d6f27f478bf705a9bd931bf374b6b31b05177dfda",
+                "sha256:8cae3d8f2585be01670da9fd5010c61724c51b61ecd4c06820e95874739daf7c",
+                "sha256:8cd28b2cacbe63d53e28a38546a3492b488417eeb3f7ecf10954476fc2508882",
+                "sha256:8d475f4053c693b5c1483eb4845824129b0b51c65712e736b3c2ea1c8f6080cd",
+                "sha256:95bd4751357bef52aa655e236b9667ff054885de4b118e4ce9ba5c06e12ef5d0",
+                "sha256:a72f70b1aa630fa2106d39a025e2be75c272b7ec8233da94e2f407ea754cc32d",
+                "sha256:a8d3e6acde5a80d13b13b5e4c7c226ca682f31d0a62b6c33cea038714bc2de1b",
+                "sha256:b62fded687e55acaf9e36c1230b006066a35b3f6df093ba1fd3b2ff592070e1d",
+                "sha256:b777fbe0bdb2c4dc764aadf5f70e9b23b2e536c339d61c799d3ea1b575a7c285",
+                "sha256:b77ab23d1520c807d11e703e79b020d3bc3676a0f5ebc8531f46d3fac8aecb2f",
+                "sha256:b9ce0d6548bd73b1329075b247d3fdc61538922f558ee42059e08f5df53fc197",
+                "sha256:ca95e762df1ca761f330e3f2a034c15ac144569844b52527a5a9eca9f524c0f1",
+                "sha256:ce5a18654f5d56d11400ab5d87103660e14deceab41818a06a42acc8dbbe427d",
+                "sha256:d83bac141bd9360d8e995ec512097be19ead2e9213c3e7088510a036f3192b8d",
+                "sha256:da6ce2da215810d56539fa6cac77d9e27f4d8139c6868c53436b2fe933f43c79",
+                "sha256:e923e75c9d641cdb8bbac60070a2dccdb684fc555af2bff48b0eaded0f88c2dc",
+                "sha256:eb67ba2cbf598e842f14684eab029a5a4ba7ab587e8c4e40940a77ed0596b31e",
+                "sha256:ecef88054d8a77878f61061ff67dfc5e1c17d1f7334890ab508b310e8e68ee46",
+                "sha256:ed0bc5a1a9f6346e7bdadc106fa2d4c6e79d71d8b2df4366260ab3baf36a8399",
+                "sha256:fbaa022a49a27b65668592cf43b898ff3978cbe4e6926fdfe24dbef59053bd26"
             ],
             "index": "pypi",
-            "markers": "python_version >= '3.9'",
-            "version": "==6.5.10"
+            "markers": "python_version >= '3.11'",
+            "version": "==6.6.1"
         },
         "types-pytz": {
             "hashes": [

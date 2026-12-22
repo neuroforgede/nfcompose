@@ -6,7 +6,7 @@
 
 
 # keep the integration dev image on the supported Python runtime used elsewhere in the repo
-FROM python:3.11.17
+FROM python:3.11.18
 
 ARG CONTAINER_USER_ID
 ARG CONTAINER_GROUP_ID

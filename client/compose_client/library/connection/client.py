@@ -22,7 +22,7 @@ import functools
 import datetime
 
 
-USER_AGENT = 'compose_cli 2.3.8'
+USER_AGENT = 'compose_cli 2.3.9'
 
 
 class APIClient(abc.ABC):
