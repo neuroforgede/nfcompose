@@ -175,6 +175,26 @@ multi_valued_sql_operators = {
 }
 
 
+def _membership_filter(
+        lhs: str,
+        operator: str,
+        values: List[Any],
+        query_param_name: str,
+        query_params: Dict[str, Any]
+) -> str:
+    if not values:
+        return "1 = 0" if operator == "$in" else "1 = 1"
+
+    # psycopg 3 binds a tuple as one value, so bind each member separately.
+    placeholders = []
+    for index, value in enumerate(values):
+        name = f"{query_param_name}_{index}"
+        query_params[name] = value
+        placeholders.append(f"%({name})s")
+
+    return f"{lhs} {multi_valued_sql_operators[operator]} ({', '.join(placeholders)})"
+
+
 def _handle_if_dimension(
         use_materialized_table: bool,
         data_series_query_info: DataSeriesQueryInfo,
@@ -208,8 +228,9 @@ def _handle_if_dimension(
             elif operator in multi_valued_sql_operators:
                 if not isinstance(value, list) or not all([isinstance(elem, str) for elem in value]):
                     raise ValidationError(f"expected list of strings for operator {operator} on field {str(key)}")
-                query_parts.append(f"{_lhs} {multi_valued_sql_operators[operator]} %({query_param_name})s")
-                query_params[query_param_name] = tuple(value)
+                query_parts.append(_membership_filter(
+                    _lhs, operator, value, query_param_name, query_params
+                ))
             else:
                 raise ValidationError(f"unsupported operator {operator} for field {str(key)}")
 
@@ -264,8 +285,9 @@ def _handle_if_timestamp_fact(
                     except ValueError:
                         raise ValidationError(f"expected list of timestamps for operator {operator} on field {str(key)}")
                     
-                query_parts.append(f"{_lhs} {multi_valued_sql_operators[operator]} %({query_param_name})s")
-                query_params[query_param_name] = tuple(parsed_date_times)
+                query_parts.append(_membership_filter(
+                    _lhs, operator, parsed_date_times, query_param_name, query_params
+                ))
             else:
                 raise ValidationError(f"unsupported operator {operator} for field {str(key)}")
 
@@ -311,8 +333,9 @@ def _handle_if_text_fact(
             elif operator in multi_valued_sql_operators:
                 if not isinstance(value, list) or not all([isinstance(elem, str) for elem in value]):
                     raise ValidationError(f"expected list of strings for operator {operator} on field {str(key)}")
-                query_parts.append(f"{_lhs} {multi_valued_sql_operators[operator]} %({query_param_name})s")
-                query_params[query_param_name] = tuple(value)
+                query_parts.append(_membership_filter(
+                    _lhs, operator, value, query_param_name, query_params
+                ))
             else:
                 raise ValidationError(f"unsupported operator {operator} for field {str(key)}")
 
@@ -358,8 +381,9 @@ def _handle_if_string_fact(
             elif operator in multi_valued_sql_operators:
                 if not isinstance(value, list) or not all([isinstance(elem, str) for elem in value]):
                     raise ValidationError(f"expected list of strings for operator {operator} on field {str(key)}")
-                query_parts.append(f"{_lhs} {multi_valued_sql_operators[operator]} %({query_param_name})s")
-                query_params[query_param_name] = tuple(value)
+                query_parts.append(_membership_filter(
+                    _lhs, operator, value, query_param_name, query_params
+                ))
             else:
                 raise ValidationError(f"unsupported operator {operator} for field {str(key)}")
 
@@ -400,8 +424,9 @@ def _handle_if_float_fact(
             elif operator in multi_valued_sql_operators:
                 if not isinstance(value, list) or not all([isinstance(elem, int) or isinstance(elem, float) for elem in value]):
                     raise ValidationError(f"expected list of numeric values for operator {operator} on field {str(key)}")
-                query_parts.append(f"{_lhs} {multi_valued_sql_operators[operator]} %({query_param_name})s")
-                query_params[query_param_name] = tuple(value)
+                query_parts.append(_membership_filter(
+                    _lhs, operator, value, query_param_name, query_params
+                ))
             else:
                 raise ValidationError(f"unsupported operator {operator} for field {str(key)}")
 
@@ -442,8 +467,9 @@ def _handle_if_boolean_fact(
             elif operator in multi_valued_sql_operators:
                 if not isinstance(value, list) or not all([isinstance(elem, bool) for elem in value]):
                     raise ValidationError(f"expected list of boolean values for operator {operator} on field {str(key)}")
-                query_parts.append(f"{_lhs} {multi_valued_sql_operators[operator]} %({query_param_name})s")
-                query_params[query_param_name] = tuple(value)
+                query_parts.append(_membership_filter(
+                    _lhs, operator, value, query_param_name, query_params
+                ))
             else:
                 raise ValidationError(f"unsupported operator {operator} for field {str(key)}")
 

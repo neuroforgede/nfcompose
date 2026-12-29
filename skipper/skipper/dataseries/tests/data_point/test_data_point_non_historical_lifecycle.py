@@ -243,6 +243,20 @@ def test_all_set(
         self.assertEqual(0, when_updated_list['count'])
         self.assertEqual(0, len(when_updated_list['data']))
 
+        other_value = 2.1 if fact_type == 'float' else _updated_value()
+        for condition, expected_count in [
+            ({'$in': [other_value, _initial_value()]}, 1),
+            ({'$nin': [_initial_value()]}, 0),
+            ({'$in': [_initial_value()], '$nin': [other_value]}, 1),
+            ({'$in': []}, 0),
+            ({'$nin': []}, 1),
+        ]:
+            with self.subTest(condition=condition):
+                result = self.get_payload(
+                    url=data_series['data_points'] + f'?count&{filter_query_param(fact_id, condition)}')
+                self.assertEqual(expected_count, result['count'])
+                self.assertEqual(expected_count, len(result['data']))
+
     if partial:
         updated = self.patch_payload(
             url=initial['url'], payload=lambda: {
