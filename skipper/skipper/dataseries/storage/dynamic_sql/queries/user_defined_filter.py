@@ -376,7 +376,7 @@ def _handle_if_string_fact(
             elif operator == "$prefix":
                 if not isinstance(value, str):
                     raise ValidationError(f"expected string value for field {str(key)}")
-                query_parts.append(f"{_lhs} LIKE %({query_param_name}) || '%%'")
+                query_parts.append(f"{_lhs} LIKE %({query_param_name})s || '%%'")
                 query_params[query_param_name] = value
             elif operator in multi_valued_sql_operators:
                 if not isinstance(value, list) or not all([isinstance(elem, str) for elem in value]):

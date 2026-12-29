@@ -244,13 +244,20 @@ def test_all_set(
         self.assertEqual(0, len(when_updated_list['data']))
 
         other_value = 2.1 if fact_type == 'float' else _updated_value()
-        for condition, expected_count in [
+        filter_cases = [
             ({'$in': [other_value, _initial_value()]}, 1),
             ({'$nin': [_initial_value()]}, 0),
             ({'$in': [_initial_value()], '$nin': [other_value]}, 1),
             ({'$in': []}, 0),
             ({'$nin': []}, 1),
-        ]:
+        ]
+        if fact_type in ('string', 'text'):
+            filter_cases.extend([
+                ({'$prefix': 'Ber'}, 1),
+                ({'$prefix': 'Par'}, 0),
+            ])
+
+        for condition, expected_count in filter_cases:
             with self.subTest(condition=condition):
                 result = self.get_payload(
                     url=data_series['data_points'] + f'?count&{filter_query_param(fact_id, condition)}')
@@ -497,7 +504,8 @@ class StringFactLifecycleTest(BaseDataPointLifecycleTest):
         for backend_key, backend_value in StorageBackendType.choices_without_history():
             for optional in [False, True]:
                 for partial in [False, True]:
-                    self._test_data_point_lifecycle(True, 'string', backend_key, optional, lambda: '1', lambda: '1',
+                    self._test_data_point_lifecycle(True, 'string', backend_key, optional,
+                                                    lambda: 'Berlin', lambda: '1',
                                                     lambda: '2', lambda x, y: x == y, partial)
 
 
@@ -506,7 +514,8 @@ class TextFactLifecycleTest(BaseDataPointLifecycleTest):
         for backend_key, backend_value in StorageBackendType.choices_without_history():
             for optional in [False, True]:
                 for partial in [False, True]:
-                    self._test_data_point_lifecycle(True, 'text', backend_key, optional, lambda: '1', lambda: '1',
+                    self._test_data_point_lifecycle(True, 'text', backend_key, optional,
+                                                    lambda: 'Berlin', lambda: '1',
                                                     lambda: '2', lambda x, y: x == y, partial)
 
 
