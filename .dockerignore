@@ -7,3 +7,6 @@ pgadmin
 minio_data
 dev-files
 integrations/*
+
+skipper/.venv
+skipper/skipper/ui/frontend

@@ -117,6 +117,13 @@ jobs:
         run: |
           bash setup_devenv.sh
 
+      - name: Test frontend through Skipper
+        run: |
+          bash devenv/ui.sh serve
+          cd skipper/skipper/ui/frontend
+          npx playwright install --with-deps chromium
+          npm run test:integration
+
       - name: "Run Setup for CI"
         run: |
           cd skipper

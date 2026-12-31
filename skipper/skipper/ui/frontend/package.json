@@ -1,0 +1,22 @@
+{
+    "name": "nf-compose-ui",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "format": "prettier --write src 'tests/*.ts' public/style.css build.ts",
+        "format:check": "prettier --check src 'tests/*.ts' public/style.css build.ts",
+        "build": "tsc -p tsconfig.tools.json && node dist/build.js",
+        "test": "npm run format:check && tsc --noEmit && npm run test:unit",
+        "watch": "tsc -p tsconfig.tools.json && node dist/build.js --watch",
+        "test:unit": "tsc -p tsconfig.tests.json && node --test dist/tests/unit.js",
+        "test:integration": "tsc -p tsconfig.tests.json && node dist/tests/browser.js && node dist/tests/proxy.js"
+    },
+    "devDependencies": {
+        "@types/node": "^24.19.5",
+        "csv-parse": "7.0.3",
+        "esbuild": "0.28.2",
+        "playwright": "1.56.1",
+        "prettier": "3.7.4",
+        "typescript": "5.9.3"
+    }
+}

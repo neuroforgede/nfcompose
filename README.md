@@ -21,6 +21,10 @@ Explore NF Compose with our public examples repository:
 
 📂 [NF Compose Examples](https://github.com/neuroforgede/nfcompose-examples)
 
+## Skipper web UI
+
+Run `bash devenv/ui.sh` and open [NF Compose](http://localhost:6033/ui/). A fresh local database uses `nf` for both username and password. See the [frontend guide](skipper/skipper/ui/frontend/README.md) for deployment, architecture, tests and screenshots.
+
 ## Getting Started (dev environment):
 
 To start off, clone this repository:

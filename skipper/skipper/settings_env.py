@@ -223,6 +223,7 @@ INSTALLED_APPS = [
     'django_celery_results',
 ] + SKIPPER_MODULES + SKIPPER_SUB_MODULES + [
     'skipper.main',
+    'skipper.ui',
 ]
 
 AUTHENTICATION_BACKENDS = [

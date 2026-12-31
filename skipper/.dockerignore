@@ -32,3 +32,16 @@
 !app-content
 
 *.pid
+
+skipper/ui/frontend/**
+!skipper/ui/frontend/package*.json
+!skipper/ui/frontend/tsconfig*.json
+!skipper/ui/frontend/.prettierrc
+!skipper/ui/frontend/src
+!skipper/ui/frontend/public
+!skipper/ui/frontend/build.ts
+!skipper/ui/frontend/tests/*.ts
+skipper/ui/AGENTS.md
+skipper/ui/static
+skipper/ui/assets.json*
+**/__pycache__

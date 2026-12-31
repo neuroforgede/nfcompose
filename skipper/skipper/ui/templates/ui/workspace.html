@@ -1,0 +1,35 @@
+{% extends "ui/base.html" %}
+{% load static %}
+{% block content %}
+    <nf-shell>
+        <aside>
+            <div class="bar">
+                {% include "ui/brand.html" %}
+                <button class="square mobile" data-close aria-label="Close menu">
+                    <svg aria-hidden="true"><use href="#x"></use></svg>
+                </button>
+            </div>
+            {% include "ui/navigation.html" %}
+            <div class="bar">
+                <div class="row">
+                    <div class="avatar">{{ session.username|first|upper }}</div>
+                    <div>
+                        <strong>{{ session.username }}</strong>
+                        <small>{% if session.superuser %}Administrator{% elif session.staff %}Staff{% else %}Signed in{% endif %}</small>
+                    </div>
+                </div>
+                <div class="account-actions">
+                    <button class="ghost square" data-about title="About NF Compose" aria-label="About NF Compose">
+                        <svg aria-hidden="true"><use href="#info"></use></svg>
+                    </button>
+                    <button class="ghost square" data-logout title="Sign out" aria-label="Sign out">
+                        <svg aria-hidden="true"><use href="#log-out"></use></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </nf-shell>
+    <nf-auth></nf-auth>
+    {{ session|json_script:"nf-session" }}
+    <script defer src="{% static assets.script %}"></script>
+{% endblock %}

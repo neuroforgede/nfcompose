@@ -11,6 +11,7 @@ from django.conf.urls import include
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
+from django.views.generic import RedirectView
 from rest_framework import views, response
 from rest_framework.request import Request
 
@@ -103,6 +104,8 @@ admin.site.index_title = 'Admin Overview'
 
 urlpatterns: List[Any] = module_patterns
 urlpatterns += [
+    path('', RedirectView.as_view(pattern_name='ui:workspace', permanent=False)),
+    path('ui/', include('skipper.ui.urls')),
     path(settings.ROOT_API_PATH, Overview.as_view()),
     path('admin/', admin.site.urls),
 ]

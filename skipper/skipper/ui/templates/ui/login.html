@@ -1,0 +1,26 @@
+{% extends "ui/base.html" %}
+{% block title %}Sign in · NF Compose{% endblock %}
+{% block content %}
+    <div class="login-page">
+        <form class="login signin" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% include "ui/brand.html" %}
+            <h1>Sign in</h1>
+            <span class="muted">Access your NF Compose workspace.</span>
+            {% for field in form %}
+                <label class="field" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {{ field }}
+                </label>
+                {{ field.errors }}
+            {% endfor %}
+            {% if form.non_field_errors %}
+                <div class="error" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <button type="submit" class="primary">
+                Sign in <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+            </button>
+        </form>
+    </div>
+{% endblock %}

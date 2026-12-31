@@ -8,6 +8,13 @@
 ARG BASE_IMAGE=ghcr.io/neuroforgede/nfcompose-skipper-base
 ARG BASE_IMAGE_TAG=py-3.11
 
+FROM node:24-alpine AS ui
+WORKDIR /build/skipper/ui/frontend
+COPY skipper/ui/frontend/package*.json ./
+RUN npm ci
+COPY skipper/ui/frontend/ ./
+RUN npm test && npm run build
+
 FROM $BASE_IMAGE:$BASE_IMAGE_TAG
 
 # so celery immediately quits and does not wait around to get killed by docker
@@ -25,7 +32,9 @@ COPY Pipfile.lock /neuroforge/skipper/Pipfile.lock
 
 RUN cd /neuroforge/skipper && pipenv sync --verbose --system
 
-COPY . /neuroforge/skipper
+COPY --exclude=skipper/ui/frontend . /neuroforge/skipper
+COPY --from=ui /build/skipper/ui/static/ /neuroforge/skipper/skipper/ui/static/
+COPY --from=ui /build/skipper/ui/assets.json /neuroforge/skipper/skipper/ui/assets.json
 
 RUN chown -R skipper:nogroup /neuroforge/skipper
 

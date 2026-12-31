@@ -4,7 +4,9 @@
 # This file is part of NF Compose
 # [2019] - [2024] © NeuroForge GmbH & Co. KG
 
-from typing import Optional, Set, Any
+from typing import Optional, Set, Any, Dict, cast
+
+from django.contrib.auth.models import User
 
 from django.contrib.auth.views import LoginView, LogoutView
 from django.http import HttpRequest
@@ -18,16 +20,20 @@ from skipper.core.utils.tenant import get_tenant_from_hostname
 from skipper.core.views import mixin
 
 
+def session_data(user: User) -> Dict[str, Any]:
+    return {
+        'username': user.username,
+        'groups': [group.name for group in user.groups.all()],
+        'staff': user.is_staff,
+        'superuser': user.is_superuser
+    }
+
+
 # TODO(martinb): is GenericAPIView the correct base type?
 class UserLoggedInCheckView(mixin.AuthenticatedViewMixin, GenericAPIView):  # type: ignore
 
     def get(self, request: Request, format: Optional[str] = None) -> response.Response:
-        return response.Response({
-            'username': request.user.username,
-            'groups': [group.name for group in request.user.groups.all()],  # type: ignore
-            'staff': request.user.is_staff,
-            'superuser': request.user.is_superuser
-        }, status.HTTP_200_OK)
+        return response.Response(session_data(cast(User, request.user)), status.HTTP_200_OK)
 
 
 # customize the login view in a way that allowed to redirect to external

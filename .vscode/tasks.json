@@ -6,7 +6,7 @@
             "type": "shell",
             "command": "exec bash restart_devenv.sh",
             "options": {
-                "cwd": "${workspaceFolder}/skipper"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": []
         },
@@ -29,11 +29,27 @@
             "problemMatcher": []
         },
         {
+            "label": "Run Task Dashboard",
+            "type": "shell",
+            "command": "bash devenv/compose.sh exec -T -w /neuroforge/skipper neuroforge_skipper_base_dev bash flower.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Frontend",
+            "type": "shell",
+            "command": "bash devenv/ui.sh watch",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Run Everything",
             "dependsOn": [
                 "Run API",
                 "Run Celery",
-                "Run SaaS UI"
+                "Run Task Dashboard",
+                "Run Frontend"
             ],
             "problemMatcher": []
         }

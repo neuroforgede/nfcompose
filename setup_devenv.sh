@@ -55,10 +55,16 @@ function ensure_bucket {
 
 export COMPOSE_PROJECT_NAME=$(whoami)_skipper
 
-COMPOSE_PROJECT_NAME=$(whoami)_skipper CONTAINER_USER_ID=$(id -u) CONTAINER_GROUP_ID=$(id -g) docker compose build
+# The default remains the full development environment.
+services=()
+if [[ "${1:-}" == "--frontend" ]]; then
+    services=(skipper_proxy neuroforge_skipper_base_dev postgres redis s3 awscli nodered jaeger)
+fi
+
+COMPOSE_PROJECT_NAME=$(whoami)_skipper CONTAINER_USER_ID=$(id -u) CONTAINER_GROUP_ID=$(id -g) docker compose build "${services[@]}"
 check_result "failed to run docker compose build"
 
-COMPOSE_PROJECT_NAME=$(whoami)_skipper CONTAINER_USER_ID=$(id -u) CONTAINER_GROUP_ID=$(id -g) docker compose up -d
+COMPOSE_PROJECT_NAME=$(whoami)_skipper CONTAINER_USER_ID=$(id -u) CONTAINER_GROUP_ID=$(id -g) docker compose up -d "${services[@]}"
 check_result "failed to run docker compose up -d"
 
 # installing dependencies for skipper
@@ -75,8 +81,8 @@ check_result "failed to create skipper-static s3 bucket"
 ensure_bucket 'skipper-media'
 check_result "failed to create skipper-media s3 bucket"
 
-COMPOSE_PROJECT_NAME=$(whoami)_skipper CONTAINER_USER_ID=$(id -u) CONTAINER_GROUP_ID=$(id -g) docker compose exec -T neuroforge_skipper_base_dev bash -c 'cd /neuroforge/skipper/ && exec python3 -m pipenv run python3 manage.py collectstatic --noinput'
-check_result "failed to run collectstatic in skipper"
+bash devenv/ui.sh build
+check_result "failed to build Skipper UI or collect static files"
 
 # setup users
 COMPOSE_PROJECT_NAME=$(whoami)_skipper CONTAINER_USER_ID=$(id -u) CONTAINER_GROUP_ID=$(id -g) docker compose exec -T neuroforge_skipper_base_dev bash -c 'cd /neuroforge/skipper/ && exec bash test_setup.sh'

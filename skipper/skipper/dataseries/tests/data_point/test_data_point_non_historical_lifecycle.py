@@ -244,7 +244,7 @@ def test_all_set(
         self.assertEqual(0, len(when_updated_list['data']))
 
         other_value = 2.1 if fact_type == 'float' else _updated_value()
-        filter_cases = [
+        filter_cases: List[Tuple[Dict[str, Any], int]] = [
             ({'$in': [other_value, _initial_value()]}, 1),
             ({'$nin': [_initial_value()]}, 0),
             ({'$in': [_initial_value()], '$nin': [other_value]}, 1),

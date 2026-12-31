@@ -13,7 +13,7 @@ from skipper import modules
 from skipper.core.models.tenant import Tenant, Tenant_User
 from skipper.core.tests.base import BASE_URL
 from skipper.core.tests.base.object_level_permission import BaseObjectLevelPermissionAssignmentTest
-from skipper.dataseries.models import PERMISSION_HTTP_VERBS, \
+from skipper.dataseries.models import DataSeries, PERMISSION_HTTP_VERBS, \
     DATASERIES_PERMISSION_KEY_PERMISSION, DATASERIES_PERMISSION_KEY_DATA_POINT, \
     DATASERIES_PERMISSION_KEY_DATA_SERIES, read_only_permissions, \
     get_permission_string_for_action_and_http_verb
@@ -29,6 +29,16 @@ class DataSeriesObjectLevelPermissionAssignmentTest(BaseObjectLevelPermissionAss
         }, simulate_tenant=False))
 
     # ------------------------------------------------------------------------------------------------------------------
+
+    def test_series_capabilities_are_opt_in_and_respect_locks(self) -> None:
+        series = self.create_assignment_object()
+        url = series['url']
+        self.assertNotIn('capabilities', self.get_payload(url))
+        detail = url + '?include_capabilities=true'
+        self.assertIn('PATCH', self.get_payload(detail)['capabilities']['data_point'])
+
+        DataSeries.objects.filter(pk=series['id']).update(locked=True)
+        self.assertEqual(['GET'], self.get_payload(detail)['capabilities']['data_point'])
 
     def get_permissions_on_assigner_minimum(self) -> List[str]:
         return list({

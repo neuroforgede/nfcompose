@@ -1,0 +1,14 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}NF Compose{% endblock %}</title>
+        <link rel="stylesheet" href="{% static assets.style %}">
+    </head>
+    <body>
+        {% include "ui/icons.svg" %}
+        {% block content %}{% endblock %}
+    </body>
+</html>

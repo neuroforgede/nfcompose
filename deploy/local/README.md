@@ -14,3 +14,7 @@ If you want to access the frontend locally, you have to add the line
 127.0.0.1 nfcomposes3.test.local
 ```
 to your /etc/hosts file
+
+## Skipper web UI
+
+The Skipper image includes the UI. Run the existing static collection step before serving the new image, then open [the UI](http://localhost:8080/ui/) through the Skipper proxy. The browser must be able to reach the configured external static storage URL.

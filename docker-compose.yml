@@ -64,11 +64,13 @@ services:
       - "127.0.0.1:${PYTHON_DEV_SSH_OUTSIDE_PORT:-2222}:22"
     environment:
       SKIPPER_DEBUG_LOCAL: 'true'
+      SEAWEEDFS_DEV_OUTSIDE_PORT: ${SEAWEEDFS_DEV_OUTSIDE_PORT:-6044}
     networks:
       postgres:
       cephalopod:
         aliases:
           - skipper.local
+          - skipper.task.dashboard.local
           - neuroforge_skipper_base_dev
     restart: unless-stopped
     #userid: 0
